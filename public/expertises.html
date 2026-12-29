@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>RDV Expertises · Planning Atelier</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cdv-week-view.css?v=20261103">
+  <link rel="stylesheet" href="/todo.css?v=20261119-prive">
+  <link rel="stylesheet" href="/expertises.css?v=20261229">
+  <script src="/expertises.js?v=20261229" defer></script>
+</head>
+<body class="expert-page">
+<header>
+  <div class="brand"><img class="brand-logo" src="/logo-planning-atelier.png.png" alt="Logo Planning Atelier"><div><p class="eyebrow">ATELIER</p><h1>Planning Atelier</h1><p class="subtitle">Planning partagé — Olivier &amp; Christophe</p></div></div>
+  <nav class="todo-nav" aria-label="Vues du planning"><a href="/#planning">Planning</a><a href="/#a-faire">À faire</a><a href="/expertises.html" aria-current="page">RDV Expertises</a></nav>
+</header>
+<main class="expert-main">
+  <div class="expert-heading"><div><h2>RDV Expertises</h2><p class="expert-subtitle">Rendez-vous avec les experts, indépendants du planning de réparation.</p></div><button id="newExpertise" type="button" hidden>＋ Nouveau RDV</button></div>
+  <form id="expertLogin" hidden class="expert-panel">
+    <label for="expertKey">Ton code privé Olivier</label><input id="expertKey" type="password" autocomplete="current-password" required minlength="32"><button type="submit">Ouvrir les expertises</button>
+  </form>
+  <p id="expertStatus" role="status" aria-live="polite">Connexion…</p>
+  <section id="expertContent" hidden>
+    <div class="expert-tools"><label>Afficher <select id="expertFilter"><option value="upcoming">À venir</option><option value="today">Aujourd’hui</option><option value="all">Tous les rendez-vous</option></select></label><div><button type="button" id="expertRefresh">Actualiser</button> <button type="button" id="expertLock">Verrouiller</button></div></div>
+    <div class="expert-summary" id="expertSummary" aria-live="polite"></div>
+    <div id="expertList"></div>
+  </section>
+</main>
+<dialog id="expertDialog" class="expert-dialog">
+  <form id="expertForm">
+    <div class="dialog-head"><h2 id="expertFormTitle">Nouveau RDV expertise</h2><button type="button" id="expertClose" class="icon-button" aria-label="Fermer">×</button></div>
+    <div class="expert-form-grid"><label>Date<input id="expertDate" type="date" required></label><label>Heure<input id="expertTime" type="time" required></label></div>
+    <label>Client / véhicule<input id="expertVehicle" maxlength="180" required placeholder="Client ou véhicule"></label>
+    <div class="expert-form-grid"><label>Immatriculation<input id="expertPlate" maxlength="30" placeholder="Facultatif"></label><label>Expert / cabinet<input id="expertName" maxlength="120" placeholder="Facultatif"></label></div>
+    <label>Notes<textarea id="expertNotes" maxlength="1000" rows="3" placeholder="Informations utiles au rendez-vous"></textarea></label>
+    <label>Statut<select id="expertAppointmentStatus"><option value="planned">Prévu</option><option value="done">Effectué</option><option value="cancelled">Annulé</option></select></label>
+    <p id="expertFormStatus" role="alert"></p>
+    <div class="actions"><button type="button" id="expertDelete" class="danger" hidden>Supprimer</button><span class="grow"></span><button type="button" id="expertCancel">Annuler</button><button type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+</body>
+</html>
